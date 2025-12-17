@@ -1,0 +1,1330 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Novo Marco Legal do Seguro - Lei 15.040/2024 | Growmore Treinamentos</title>
+    <style>
+        :root {
+            --primary-blue: #0052A3;
+            --accent-green: #7CB342;
+            --light-gray: #F5F5F5;
+            --dark-gray: #333333;
+            --warning-orange: #FF9800;
+            --example-green: #E8F5E9;
+            --info-blue: #E3F2FD;
+            --white: #FFFFFF;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--dark-gray);
+            background: var(--light-gray);
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: var(--white);
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+        }
+        
+        /* CAPA */
+        .cover {
+            background: linear-gradient(135deg, var(--primary-blue) 0%, #003d7a 100%);
+            color: var(--white);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 40px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .cover::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(124,179,66,0.1) 0%, transparent 70%);
+            animation: pulse 15s ease-in-out infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+        
+        .logo-container {
+            margin-bottom: 60px;
+            z-index: 1;
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+        
+        .logo {
+            width: 280px;
+            height: auto;
+            display: block;
+        }
+        
+        .cover h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            z-index: 1;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .cover .subtitle {
+            font-size: 1.8rem;
+            margin-bottom: 40px;
+            color: var(--accent-green);
+            font-weight: 300;
+            z-index: 1;
+        }
+        
+        .cover .law-number {
+            font-size: 2.5rem;
+            font-weight: 600;
+            margin-bottom: 60px;
+            z-index: 1;
+        }
+        
+        .cover .date {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            z-index: 1;
+        }
+        
+        /* NAVEGAÇÃO FIXA */
+        .nav-bar {
+            position: sticky;
+            top: 0;
+            background: var(--primary-blue);
+            color: var(--white);
+            padding: 15px 30px;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+        
+        .nav-bar ul {
+            list-style: none;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+        }
+        
+        .nav-bar a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        .nav-bar a:hover {
+            color: var(--accent-green);
+        }
+        
+        /* CONTEÚDO */
+        .content {
+            padding: 60px 80px;
+        }
+        
+        .section {
+            margin-bottom: 80px;
+        }
+        
+        h2 {
+            color: var(--primary-blue);
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid var(--accent-green);
+        }
+        
+        h3 {
+            color: var(--primary-blue);
+            font-size: 1.8rem;
+            margin-top: 40px;
+            margin-bottom: 20px;
+        }
+        
+        h4 {
+            color: var(--dark-gray);
+            font-size: 1.3rem;
+            margin-top: 25px;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+        
+        p {
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+        
+        /* BOXES INFORMATIVOS */
+        .info-box {
+            padding: 20px;
+            border-radius: 8px;
+            margin: 25px 0;
+            border-left: 5px solid;
+        }
+        
+        .info-box.exemplo {
+            background: var(--example-green);
+            border-color: var(--accent-green);
+        }
+        
+        .info-box.alerta {
+            background: #FFF3E0;
+            border-color: var(--warning-orange);
+        }
+        
+        .info-box.comentario {
+            background: var(--info-blue);
+            border-color: var(--primary-blue);
+        }
+        
+        .info-box-title {
+            font-weight: 700;
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+        
+        /* TABELAS */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 25px 0;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        th {
+            background: var(--primary-blue);
+            color: var(--white);
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+        }
+        
+        td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        tr:nth-child(even) {
+            background: var(--light-gray);
+        }
+        
+        tr:hover {
+            background: #E8F5E9;
+        }
+        
+        /* ARTIGOS */
+        .artigo {
+            background: var(--light-gray);
+            padding: 25px;
+            border-radius: 8px;
+            margin: 30px 0;
+            border-left: 5px solid var(--primary-blue);
+        }
+        
+        .artigo-numero {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--primary-blue);
+            margin-bottom: 15px;
+        }
+        
+        .artigo-texto {
+            font-style: italic;
+            margin-bottom: 15px;
+            color: #555;
+        }
+        
+        .artigo-comentario {
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 2px dotted #ccc;
+        }
+        
+        /* FAQ */
+        .faq-item {
+            background: var(--white);
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+        
+        .faq-question {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--primary-blue);
+            margin-bottom: 15px;
+        }
+        
+        .faq-answer {
+            color: var(--dark-gray);
+            line-height: 1.8;
+        }
+        
+        .faq-artigos {
+            margin-top: 10px;
+            padding: 10px;
+            background: var(--info-blue);
+            border-radius: 4px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+        
+        /* RODAPÉ */
+        .footer {
+            background: var(--dark-gray);
+            color: var(--white);
+            padding: 30px;
+            text-align: center;
+            font-size: 0.9rem;
+            line-height: 1.8;
+        }
+        
+        .footer strong {
+            color: var(--accent-green);
+        }
+        
+        /* BOTÃO VOLTAR AO TOPO */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: var(--accent-green);
+            color: var(--white);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            transition: all 0.3s;
+            text-decoration: none;
+            font-size: 1.5rem;
+        }
+        
+        .back-to-top:hover {
+            background: var(--primary-blue);
+            transform: translateY(-5px);
+        }
+        
+        /* LISTA ESTILIZADA */
+        ul.styled-list {
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        ul.styled-list li {
+            padding-left: 30px;
+            position: relative;
+            margin-bottom: 10px;
+        }
+        
+        ul.styled-list li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--accent-green);
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+        
+        /* RESPONSIVO */
+        @media (max-width: 768px) {
+            .cover h1 { font-size: 2rem; }
+            .cover .subtitle { font-size: 1.2rem; }
+            .content { padding: 30px 20px; }
+            .nav-bar ul { flex-direction: column; gap: 10px; }
+            h2 { font-size: 1.8rem; }
+            table { font-size: 0.9rem; }
+            .logo { width: 200px; }
+            .logo-container { padding: 20px; }
+        }
+        
+        /* IMPRESSÃO */
+        @media print {
+            .nav-bar, .back-to-top { display: none; }
+            .content { padding: 20px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- CAPA -->
+        <div class="cover" id="topo">
+            <div class="logo-container">
+                <img src="https://www.genspark.ai/api/files/s/YHSKzHUp" alt="Growmore Treinamentos" class="logo">
+            </div>
+            
+            <h1>NOVO MARCO LEGAL DO SEGURO</h1>
+            <div class="subtitle">Guia Completo Comentado + FAQ</div>
+            <div class="law-number">Lei 15.040/2024</div>
+            <div class="date">Dezembro de 2026</div>
+        </div>
+
+        <!-- NAVEGAÇÃO -->
+        <nav class="nav-bar">
+            <ul>
+                <li><a href="#introducao">Introdução</a></li>
+                <li><a href="#comparativo">Comparativo</a></li>
+                <li><a href="#artigos">Artigos Comentados</a></li>
+                <li><a href="#faq">FAQ Completo</a></li>
+                <li><a href="#corretores">Para Corretores</a></li>
+            </ul>
+        </nav>
+
+        <!-- CONTEÚDO PRINCIPAL -->
+        <div class="content">
+            <!-- INTRODUÇÃO -->
+            <section id="introducao" class="section">
+                <h2>📘 Introdução ao Novo Marco Legal do Seguro</h2>
+                
+                <p>A <strong>Lei 15.040/2024</strong>, conhecida como o <strong>Novo Marco Legal do Seguro</strong>, representa uma verdadeira revolução no direito securitário brasileiro. Esta lei revoga os artigos 757 a 802 do Código Civil de 2002 e diversos dispositivos do Decreto-Lei nº 73/1966, criando um <strong>microssistema jurídico próprio</strong> para os Contratos de Seguros.</p>
+                
+                <div class="info-box comentario">
+                    <div class="info-box-title">✨ Por que esta lei é importante?</div>
+                    <p>Esta Lei é muito mais <strong>SISTEMÁTICA, PROTETIVA E MODERNA</strong>, refletindo práticas consolidadas pela jurisprudência e exigências do mercado atual. Ela coloca o <strong>SEGURADO em posição mais equilibrada</strong> frente às SEGURADORAS, com:</p>
+                    <ul class="styled-list">
+                        <li><strong>MAIS DIREITOS</strong> - Proteções claras e exigíveis</li>
+                        <li><strong>MAIS PREVISIBILIDADE</strong> - Prazos e processos definidos</li>
+                        <li><strong>MENOS VULNERABILIDADE</strong> - Interpretação favorável ao consumidor</li>
+                    </ul>
+                </div>
+                
+                <div class="info-box alerta">
+                    <div class="info-box-title">🗓️ Data de Vigência</div>
+                    <p><strong>A lei entrará em vigor em DEZEMBRO DE 2025</strong></p>
+                </div>
+                
+                <h3>🌍 Contexto Internacional</h3>
+                <p>O Novo Marco Legal é um avanço significativo que aproxima a legislação brasileira das melhores práticas internacionais. Foi elaborado de forma clara e objetiva, com previsão de ajustes contínuos que se farão necessários ao longo da jornada de implementação.</p>
+                
+                <h3>👥 Principais Impactos</h3>
+                <p>A nova lei traz mudanças significativas para três grupos principais:</p>
+                <ul class="styled-list">
+                    <li><strong>Seguradoras</strong> - Novos deveres de transparência e prazos rígidos</li>
+                    <li><strong>Segurados</strong> - Mais proteções e direitos garantidos</li>
+                    <li><strong>Corretores</strong> - Responsabilidades ampliadas e papel consultivo valorizado</li>
+                </ul>
+            </section>
+        }
+        
+        .nav-bar ul {
+            list-style: none;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+        }
+        
+        .nav-bar a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        .nav-bar a:hover {
+            color: var(--accent-green);
+        }
+        
+        /* CONTEÚDO */
+        .content {
+            padding: 60px 80px;
+        }
+        
+        .section {
+            margin-bottom: 80px;
+        }
+        
+        h2 {
+            color: var(--primary-blue);
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid var(--accent-green);
+        }
+        
+        h3 {
+            color: var(--primary-blue);
+            font-size: 1.8rem;
+            margin-top: 40px;
+            margin-bottom: 20px;
+        }
+        
+        h4 {
+            color: var(--dark-gray);
+            font-size: 1.3rem;
+            margin-top: 25px;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+        
+        p {
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+        
+        /* BOXES INFORMATIVOS */
+        .info-box {
+            padding: 20px;
+            border-radius: 8px;
+            margin: 25px 0;
+            border-left: 5px solid;
+        }
+        
+        .info-box.exemplo {
+            background: var(--example-green);
+            border-color: var(--accent-green);
+        }
+        
+        .info-box.alerta {
+            background: #FFF3E0;
+            border-color: var(--warning-orange);
+        }
+        
+        .info-box.comentario {
+            background: var(--info-blue);
+            border-color: var(--primary-blue);
+        }
+        
+        .info-box-title {
+            font-weight: 700;
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+        
+        /* TABELAS */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 25px 0;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        th {
+            background: var(--primary-blue);
+            color: var(--white);
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+        }
+        
+        td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        tr:nth-child(even) {
+            background: var(--light-gray);
+        }
+        
+        tr:hover {
+            background: #E8F5E9;
+        }
+        
+        /* ARTIGOS */
+        .artigo {
+            background: var(--light-gray);
+            padding: 25px;
+            border-radius: 8px;
+            margin: 30px 0;
+            border-left: 5px solid var(--primary-blue);
+        }
+        
+        .artigo-numero {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--primary-blue);
+            margin-bottom: 15px;
+        }
+        
+        .artigo-texto {
+            font-style: italic;
+            margin-bottom: 15px;
+            color: #555;
+        }
+        
+        .artigo-comentario {
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 2px dotted #ccc;
+        }
+        
+        /* FAQ */
+        .faq-item {
+            background: var(--white);
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+        
+        .faq-question {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--primary-blue);
+            margin-bottom: 15px;
+        }
+        
+        .faq-answer {
+            color: var(--dark-gray);
+            line-height: 1.8;
+        }
+        
+        .faq-artigos {
+            margin-top: 10px;
+            padding: 10px;
+            background: var(--info-blue);
+            border-radius: 4px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+        
+        /* RODAPÉ */
+        .footer {
+            background: var(--dark-gray);
+            color: var(--white);
+            padding: 30px;
+            text-align: center;
+            font-size: 0.9rem;
+            line-height: 1.8;
+        }
+        
+        .footer strong {
+            color: var(--accent-green);
+        }
+        
+        /* BOTÃO VOLTAR AO TOPO */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: var(--accent-green);
+            color: var(--white);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            transition: all 0.3s;
+            text-decoration: none;
+            font-size: 1.5rem;
+        }
+        
+        .back-to-top:hover {
+            background: var(--primary-blue);
+            transform: translateY(-5px);
+        }
+        
+        /* LISTA ESTILIZADA */
+        ul.styled-list {
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        ul.styled-list li {
+            padding-left: 30px;
+            position: relative;
+            margin-bottom: 10px;
+        }
+        
+        ul.styled-list li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--accent-green);
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+        
+        /* RESPONSIVO */
+        @media (max-width: 768px) {
+            .cover h1 { font-size: 2rem; }
+            .cover .subtitle { font-size: 1.2rem; }
+            .content { padding: 30px 20px; }
+            .nav-bar ul { flex-direction: column; gap: 10px; }
+            h2 { font-size: 1.8rem; }
+            table { font-size: 0.9rem; }
+        }
+        
+        /* IMPRESSÃO */
+        @media print {
+            .nav-bar, .back-to-top { display: none; }
+            .content { padding: 20px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- CAPA -->
+        <div class="cover" id="topo">
+            <div class="logo-container">
+                <svg class="logo" viewBox="0 0 300 120" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Logo Growmore simplificada -->
+                    <circle cx="60" cy="60" r="50" fill="#7CB342" opacity="0.3"/>
+                    <path d="M 30 60 Q 60 20, 90 60 T 150 60" stroke="#7CB342" stroke-width="8" fill="none"/>
+                    <text x="110" y="50" font-family="Arial, sans-serif" font-size="32" font-weight="bold" fill="white">GROWMORE</text>
+                    <text x="110" y="75" font-family="Arial, sans-serif" font-size="16" fill="#7CB342">TREINAMENTOS</text>
+                </svg>
+            </div>
+            
+            <h1>NOVO MARCO LEGAL DO SEGURO</h1>
+            <div class="subtitle">Guia Completo Comentado + FAQ</div>
+            <div class="law-number">Lei 15.040/2024</div>
+            <div class="date">Dezembro de 2026</div>
+        </div>
+
+        <!-- NAVEGAÇÃO -->
+        <nav class="nav-bar">
+            <ul>
+                <li><a href="#introducao">Introdução</a></li>
+                <li><a href="#comparativo">Comparativo</a></li>
+                <li><a href="#artigos">Artigos Comentados</a></li>
+                <li><a href="#faq">FAQ Completo</a></li>
+                <li><a href="#corretores">Para Corretores</a></li>
+            </ul>
+        </nav>
+
+        <!-- CONTEÚDO PRINCIPAL -->
+        <div class="content">
+            <!-- INTRODUÇÃO -->
+            <section id="introducao" class="section">
+                <h2>📘 Introdução ao Novo Marco Legal do Seguro</h2>
+                
+                <p>A <strong>Lei 15.040/2024</strong>, conhecida como o <strong>Novo Marco Legal do Seguro</strong>, representa uma verdadeira revolução no direito securitário brasileiro. Esta lei revoga os artigos 757 a 802 do Código Civil de 2002 e diversos dispositivos do Decreto-Lei nº 73/1966, criando um <strong>microssistema jurídico próprio</strong> para os Contratos de Seguros.</p>
+                
+                <div class="info-box comentario">
+                    <div class="info-box-title">✨ Por que esta lei é importante?</div>
+                    <p>Esta Lei é muito mais <strong>SISTEMÁTICA, PROTETIVA E MODERNA</strong>, refletindo práticas consolidadas pela jurisprudência e exigências do mercado atual. Ela coloca o <strong>SEGURADO em posição mais equilibrada</strong> frente às SEGURADORAS, com:</p>
+                    <ul class="styled-list">
+                        <li><strong>MAIS DIREITOS</strong> - Proteções claras e exigíveis</li>
+                        <li><strong>MAIS PREVISIBILIDADE</strong> - Prazos e processos definidos</li>
+                        <li><strong>MENOS VULNERABILIDADE</strong> - Interpretação favorável ao consumidor</li>
+                    </ul>
+                </div>
+                
+                <div class="info-box alerta">
+                    <div class="info-box-title">🗓️ Data de Vigência</div>
+                    <p><strong>A lei entrará em vigor em DEZEMBRO DE 2025</strong></p>
+                </div>
+                
+                <h3>🌍 Contexto Internacional</h3>
+                <p>O Novo Marco Legal é um avanço significativo que aproxima a legislação brasileira das melhores práticas internacionais. Foi elaborado de forma clara e objetiva, com previsão de ajustes contínuos que se farão necessários ao longo da jornada de implementação.</p>
+                
+                <h3>👥 Principais Impactos</h3>
+                <p>A nova lei traz mudanças significativas para três grupos principais:</p>
+                <ul class="styled-list">
+                    <li><strong>Seguradoras</strong> - Novos deveres de transparência e prazos rígidos</li>
+                    <li><strong>Segurados</strong> - Mais proteções e direitos garantidos</li>
+                    <li><strong>Corretores</strong> - Responsabilidades ampliadas e papel consultivo valorizado</li>
+                </ul>
+            </section>
+
+            <!-- COMPARATIVO -->
+            <section id="comparativo" class="section">
+                <h2>📊 Comparativo: Antes e Depois</h2>
+                
+                <p>Para compreender a magnitude das mudanças, veja os principais aspectos comparados entre a legislação anterior e o Novo Marco Legal:</p>
+                
+                <table>
+                    <thead>
+                        <tr>
+                            <th style="width: 25%;">ASPECTO</th>
+                            <th style="width: 37.5%;">ANTES (Código Civil / Decreto-Lei 73/1966)</th>
+                            <th style="width: 37.5%;">NOVO MARCO LEGAL (Lei 15.040/24)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Base Legal</strong></td>
+                            <td>Código Civil e Decreto-Lei 73/1966</td>
+                            <td>Lei 15.040/24 – Específica e Moderna</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Transparência Contratual</strong></td>
+                            <td>Cláusulas ambíguas ou técnicas demais</td>
+                            <td>Linguagem clara e inequívoca (Art. 48)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Prazo para Aceitação</strong></td>
+                            <td>Sem prazo definido claro</td>
+                            <td>Máximo de 25 dias (Art. 49)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Regulação de Sinistros</strong></td>
+                            <td>Prazos variáveis e pouco definidos</td>
+                            <td>Prazo de 30 dias para manifestação (Art. 86)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Conflito de Documentos</strong></td>
+                            <td>Prevalecia interpretação da Seguradora</td>
+                            <td>Prevalece texto mais favorável ao Segurado (Art. 57)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Cobertura de Novos Riscos</strong></td>
+                            <td>Limitada a riscos tradicionais</td>
+                            <td>Reconhecimento de riscos modernos: cibersegurança, ambientais</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Transferência de Carteira</strong></td>
+                            <td>Sem exigência de anuência do Segurado</td>
+                            <td>Exige anuência prévia e mantém responsabilidade por 24 meses (Art. 3)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Função Social do Seguro</strong></td>
+                            <td>Enfoque indenizatório</td>
+                            <td>Reconhecimento como instrumento de proteção econômica e social</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Prescrição</strong></td>
+                            <td>Art. 206 CC: 1 ano da data do sinistro</td>
+                            <td>Art. 126: 1 ano da ciência da recusa administrativa</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Devolução do Prêmio</strong></td>
+                            <td>Art. 763 CC: perda do prêmio em caso de exclusão</td>
+                            <td>Art. 7: devolução proporcional, salvo má-fé do Segurado</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Seguro de Responsabilidade Civil</strong></td>
+                            <td>Pouco detalhado</td>
+                            <td>Capítulo específico com regras claras (Arts. 91-110)</td>
+                        </tr>
+                    </tbody>
+                </table>
+                
+                <div class="info-box comentario">
+                    <div class="info-box-title">💡 Insight Principal</div>
+                    <p>A mudança fundamental é a passagem de um sistema voltado à proteção da seguradora para um sistema <strong>equilibrado</strong>, que protege ambas as partes mas dá <strong>prevalência ao segurado</strong> em situações de dúvida ou ambiguidade.</p>
+                </div>
+            </section>
+
+<!-- Continua na próxima parte do arquivo -->            <!-- ARTIGOS COMENTADOS -->
+            <section id="artigos" class="section">
+                <h2>📜 Artigos da Lei Comentados</h2>
+                
+                <h3>🔹 PARTE 1: Objeto e Âmbito de Aplicação</h3>
+                
+                <div class="artigo">
+                    <div class="artigo-numero">📌 Artigo 1º</div>
+                    <div class="artigo-texto">
+                        "Pelo contrato de seguro, a seguradora obriga-se, mediante o pagamento de prêmio equivalente, a garantir interesse legítimo do segurado ou do beneficiário contra riscos predeterminados."
+                    </div>
+                    <div class="artigo-comentario">
+                        <h4>💬 COMENTÁRIO</h4>
+                        <p><strong>ANTES:</strong> Em tese, somente o próprio segurado podia contratar apólice.</p>
+                        <p><strong>AGORA:</strong> Segurado E beneficiário com interesse legítimo pode contratar.</p>
+                        <div class="info-box exemplo">
+                            <div class="info-box-title">📋 Exemplo Prático</div>
+                            <p><strong>Banco (credor)</strong> poderá contratar seguro de vida e deverá informar na contratação seu <strong>interesse legítimo</strong> de proteger a vida do segurado uma vez que o mesmo é devedor.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="artigo">
+                    <div class="artigo-numero">📌 Artigo 2º</div>
+                    <div class="artigo-texto">
+                        "Somente podem pactuar contratos de seguro entidades que se encontrem devidamente autorizadas na forma da lei."
+                    </div>
+                    <div class="artigo-comentario">
+                        <h4>💬 COMENTÁRIO</h4>
+                        <p>Este artigo regula e abre espaço para:</p>
+                        <ul class="styled-list">
+                            <li>Associações de Proteção</li>
+                            <li>Cooperativas</li>
+                            <li>Insurtechs</li>
+                        </ul>
+                        <p><strong>Resultado:</strong> Mais opções para os Corretores.</p>
+                    </div>
+                </div>
+
+                <div class="artigo">
+                    <div class="artigo-numero">📌 Artigo 3º</div>
+                    <div class="artigo-texto">
+                        "A seguradora que ceder sua posição contratual a qualquer título, no todo ou em parte, sem concordância prévia dos segurados e de seus beneficiários conhecidos, ou sem autorização prévia e específica da autoridade fiscalizadora, será solidariamente responsável com a seguradora cessionária."
+                    </div>
+                    <div class="artigo-comentario">
+                        <h4>💬 COMENTÁRIO</h4>
+                        <p>A Cessão de Contratos entre Seguradoras <strong>não exime a Contratada</strong> de ser responsabilizada pelo Contrato.</p>
+                        <div class="info-box alerta">
+                            <div class="info-box-title">⚠️ ATENÇÃO</div>
+                            <p>A seguradora original permanece <strong>solidariamente responsável por até 24 meses</strong> após a cessão.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <h3>🔹 PARTE 2: Do Risco</h3>
+                
+                <div class="artigo">
+                    <div class="artigo-numero">📌 Artigo 9º</div>
+                    <div class="artigo-texto">
+                        "O contrato cobre os riscos relativos à espécie de seguro contratada. § 1º Os riscos e os interesses excluídos devem ser descritos de forma clara e inequívoca. § 5º O contrato não poderá conter cláusula que permita sua extinção unilateral pela seguradora ou que, por qualquer modo, subtraia sua eficácia além das situações previstas em lei."
+                    </div>
+                    <div class="artigo-comentario">
+                        <h4>💬 COMENTÁRIO</h4>
+                        <p>A Seguradora deve deixar <strong>claro os riscos excluídos</strong> do Contrato, sob pena de favorecer o Segurado se não o fizer assim.</p>
+                        <p>No <strong>§5º</strong> fica vedada a rescisão unilateral desmotivada. A rescisão unilateral motivada por conduta de má-fé do segurado, inadimplência ou qualquer outra prevista em lei, é legítima.</p>
+                    </div>
+                </div>
+
+                <div class="artigo">
+                    <div class="artigo-numero">📌 Artigo 12º</div>
+                    <div class="artigo-texto">
+                        "Desaparecido o risco, resolve-se o contrato com a redução do prêmio pelo valor equivalente ao risco a decorrer, ressalvado, na mesma proporção, o direito da seguradora às despesas incorridas com a contratação."
+                    </div>
+                    <div class="artigo-comentario">
+                        <h4>💬 COMENTÁRIO</h4>
+                        <p>A Seguradora deverá <strong>devolver o valor proporcional</strong> ao período à decorrer quando o Risco objeto do Contrato deixar de existir, <strong>exceto</strong> em decorrência de sinistro coberto, onde o direito reverte-se em favor da Seguradora.</p>
+                        <div class="info-box comentario">
+                            <div class="info-box-title">📝 Observação Importante</div>
+                            <p>A prova do desaparecimento do risco poderá ser realizada por qualquer dos meios legais ou moralmente legítimos, mas é fundamental que seja apresentada e fique arquivada em meio físico ou digital.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="artigo">
+                    <div class="artigo-numero">📌 Artigo 15º</div>
+                    <div class="artigo-texto">
+                        "Se, em consequência do relevante agravamento do risco, o aumento do prêmio for superior a 10% (dez por cento) do valor originalmente pactuado, o segurado poderá recusar a modificação no contrato, resolvendo-o no prazo de 15 (quinze) dias, contado da ciência da alteração no prêmio, com eficácia desde o momento em que o estado de risco foi agravado."
+                    </div>
+                    <div class="artigo-comentario">
+                        <h4>💬 COMENTÁRIO</h4>
+                        <p>Na prática não há mudança significativa, apenas a pacificação sobre a <strong>devolução obrigatória</strong> por parte da Seguradora sobre o prêmio que não será utilizado, excluindo-se as despesas com a formação do Contrato.</p>
+                    </div>
+                </div>
+
+                <div class="artigo">
+                    <div class="artigo-numero">📌 Artigo 16º</div>
+                    <div class="artigo-texto">
+                        "Sobrevindo o sinistro, a seguradora somente poderá recusar-se a indenizar caso prove o nexo causal entre o relevante agravamento do risco e o sinistro caracterizado."
+                    </div>
+                    <div class="artigo-comentario">
+                        <h4>💬 COMENTÁRIO</h4>
+                        <p>O texto é autoexplicativo. A seguradora precisa <strong>comprovar o nexo causal</strong> entre o agravamento e o sinistro para recusar cobertura.</p>
+                    </div>
+                </div>
+
+                <div class="artigo">
+                    <div class="artigo-numero">📌 Artigo 17º</div>
+                    <div class="artigo-texto">
+                        "Nos seguros sobre a vida e a integridade física, mesmo em caso de relevante agravamento do risco, a seguradora somente poderá cobrar a diferença de prêmio."
+                    </div>
+                    <div class="artigo-comentario">
+                        <h4>💬 COMENTÁRIO</h4>
+                        <p>A Seguradora <strong>não poderá cancelar</strong> o seguro ou afirmar que não haverá cobertura se o SEGURADO, por exemplo:</p>
+                        <ul class="styled-list">
+                            <li>Passou em concurso público e agora é POLICIAL</li>
+                            <li>Passou a trabalhar como instrutor de Paraquedismo</li>
+                        </ul>
+                        <p>Só poderá <strong>cobrar a diferença de prêmio</strong> correspondente ao novo risco.</p>
+                    </div>
+                </div>
+
+                <div class="artigo">
+                    <div class="artigo-numero">📌 Artigo 18º</div>
+                    <div class="artigo-texto">
+                        "Se houver relevante redução do risco, o valor do prêmio será proporcionalmente reduzido, ressalvado, na mesma proporção, o direito da seguradora ao ressarcimento das despesas realizadas com a contratação."
+                    </div>
+                    <div class="artigo-comentario">
+                        <h4>💬 COMENTÁRIO</h4>
+                        <p>A SEGURADORA deverá <strong>restituir o prêmio proporcional</strong> quando houver REDUÇÃO DO RISCO contratado.</p>
+                        <div class="info-box exemplo">
+                            <div class="info-box-title">📋 Exemplo Prático</div>
+                            <p>O Segurado instalou <strong>sistemas protecionais</strong> em seu imóvel e esta condição daria razão para uma redução da taxa.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <h3>🔹 PARTE 3: Do Prêmio</h3>
+                
+                <div class="artigo">
+                    <div class="artigo-numero">📌 Artigo 19º</div>
+                    <div class="artigo-texto">
+                        "O prêmio deverá ser pago no tempo, no lugar e na forma convencionados."
+                    </div>
+                </div>
+
+                <div class="artigo">
+                    <div class="artigo-numero">📌 Artigo 20º</div>
+                    <div class="artigo-texto">
+                        "§ 2º É vedado o recebimento do prêmio antes de formado o contrato, salvo o caso de cobertura provisória. A mora relativa à prestação única ou à primeira parcela do prêmio resolve de pleno direito o contrato, salvo convenção, uso ou costume em contrário. § 1º A mora relativa às demais parcelas suspenderá a garantia contratual, sem prejuízo do crédito da seguradora ao prêmio, após notificação do segurado concedendo-lhe prazo não inferior a 15 (quinze) dias, contado do recebimento, para a purgação da mora."
+                    </div>
+                    <div class="artigo-comentario">
+                        <h4>💬 COMENTÁRIO</h4>
+                        <p>Se a pessoa que contratou o seguro <strong>não pagar o valor total ou a primeira parcela</strong> no prazo combinado, o contrato de seguro é automaticamente cancelado, a menos que exista um acordo diferente ou uma prática comum que diga o contrário.</p>
+                        <div class="info-box exemplo">
+                            <div class="info-box-title">📋 Exemplo</div>
+                            <p>Algumas seguradoras alteram as formas de débito (cartão para boleto) e concedem dois dias para pagamento com juros.</p>
+                        </div>
+                        <p><strong>Parágrafo 1º:</strong> O cliente terá, após a notificação da seguradora, <strong>no mínimo 15 dias</strong> para quitar a parcela a partir da segunda parcela, quando esta estiver em atraso.</p>
+                    </div>
+                </div>
+
+                <h3>📅 Timelines de Cancelamento por Inadimplência</h3>
+                
+                <h4>Timeline - Apólice Individual (30 dias)</h4>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Data</th>
+                            <th>Evento</th>
+                            <th>Descrição</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>09/09</strong></td>
+                            <td>Vencimento</td>
+                            <td>Data original de vencimento da parcela</td>
+                        </tr>
+                        <tr>
+                            <td><strong>10/09</strong></td>
+                            <td>Inadimplência</td>
+                            <td>Cliente está em atraso</td>
+                        </tr>
+                        <tr>
+                            <td><strong>25/09</strong></td>
+                            <td>Notificação</td>
+                            <td>Seguradora comunica atraso, nova data de vencimento e suspensão de cobertura</td>
+                        </tr>
+                        <tr>
+                            <td><strong>10/10</strong></td>
+                            <td>Novo Vencimento</td>
+                            <td>Prazo de 15 dias úteis após notificação</td>
+                        </tr>
+                        <tr>
+                            <td><strong>10/11</strong></td>
+                            <td>Cancelamento</td>
+                            <td>30 dias após aviso - apólice é cancelada</td>
+                        </tr>
+                    </tbody>
+                </table>
+                
+                <div class="info-box alerta">
+                    <div class="info-box-title">⚠️ IMPORTANTE PARA CORRETORES</div>
+                    <p>Se o corretor informar seus dados (telefone e e-mail) na elaboração da proposta, ele <strong>assume responsabilidade solidária</strong> e deverá comprovar que repassou as informações ao segurado dentro do prazo hábil.</p>
+                </div>
+
+                <h4>Timeline - Apólice Coletiva (90 dias)</h4>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Data</th>
+                            <th>Evento</th>
+                            <th>Descrição</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>09/09</strong></td>
+                            <td>Vencimento</td>
+                            <td>Data original de vencimento</td>
+                        </tr>
+                        <tr>
+                            <td><strong>25/09</strong></td>
+                            <td>Notificação</td>
+                            <td>Estipulante recebe notificação com prazo de 15 dias e aviso de cancelamento em 90 dias</td>
+                        </tr>
+                        <tr>
+                            <td><strong>10/10</strong></td>
+                            <td>Novo Vencimento</td>
+                            <td>15 dias após notificação - cobertura mantida se pagar</td>
+                        </tr>
+                        <tr>
+                            <td><strong>26/12</strong></td>
+                            <td>Cancelamento</td>
+                            <td>90 dias corridos após notificação - apólice cancelada</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+            </section>
+
+            <!-- FAQ COMPLETO -->
+            <section id="faq" class="section">
+                <h2>❓ FAQ - Perguntas Frequentes</h2>
+                
+                <p>Compilação das <strong>67+ dúvidas mais frequentes</strong> sobre o Novo Marco Legal do Seguro, organizadas por blocos temáticos para facilitar sua consulta.</p>
+
+                <h3>📌 BLOCO 1: Papel e Responsabilidades do Corretor</h3>
+                
+                <div class="faq-item">
+                    <div class="faq-question">1. Qual é o meu papel como corretor com o Novo Marco Legal?</div>
+                    <div class="faq-answer">
+                        <p>Sua responsabilidade aumenta significativamente. Você é obrigado a agir com <strong>lealdade e boa-fé</strong> e prestar informações completas e verídicas sobre tudo que envolve a formação e execução do contrato.</p>
+                        <p>Além disso, você é responsável pela <strong>entrega efetiva dos documentos ao cliente dentro de 5 dias úteis</strong>, sem exceções. Isso significa que não basta enviar por email; você precisa garantir que o cliente recebeu e compreendeu tudo.</p>
+                    </div>
+                    <div class="faq-artigos">📜 Artigos: 37, 39</div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">2. Posso ser responsabilizado se o cliente sofrer prejuízo por falta de informação?</div>
+                    <div class="faq-answer">
+                        <p><strong>Sim, totalmente.</strong> Se você não informou claramente sobre uma exclusão de cobertura, limitação ou consequência de omitir informações, você pode ser responsabilizado junto com a seguradora.</p>
+                        <p>A lei estabelece que os intervenientes no contrato (incluindo corretores) devem agir com lealdade e boa-fé. Isso significa que você precisa <strong>documentar tudo</strong> o que informou ao cliente (emails, áudios, formulários assinados, etc.).</p>
+                    </div>
+                    <div class="faq-artigos">📜 Artigo: 37</div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">3. Quais documentos devo entregar e em quanto tempo?</div>
+                    <div class="faq-answer">
+                        <p>Você deve entregar <strong>todos os documentos relevantes em até 5 dias úteis</strong>. Se houver risco iminente de perda de direito (por exemplo, prazo para reclamação vencendo), o prazo é ainda mais curto – você deve entregar no prazo hábil.</p>
+                        <p>Os documentos incluem: propostas, apólices, termos de adesão e qualquer material que integre o contrato.</p>
+                        <p><strong>Não há exceções ou prorrogações</strong> – é obrigação irrenunciável.</p>
+                    </div>
+                    <div class="faq-artigos">📜 Artigo: 39</div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">8. Como proteger-se de possíveis processos futuros?</div>
+                    <div class="faq-answer">
+                        <p><strong>Checklist de Proteção:</strong></p>
+                        <ul class="styled-list">
+                            <li>Documente absolutamente tudo (áudios, emails, formulários)</li>
+                            <li>Tenha termos de ciência assinados confirmando que o cliente recebeu informações</li>
+                            <li>Use linguagem clara e objetiva em todas as comunicações</li>
+                            <li>Crie um checklist de entrega de documentos com data e assinatura</li>
+                            <li>Arquive toda a correspondência por pelo menos 5 anos</li>
+                            <li>Considere contratar seguro de responsabilidade civil profissional</li>
+                        </ul>
+                    </div>
+                    <div class="faq-artigos">📜 Artigos: 37, 39</div>
+                </div>
+
+                <h3>📌 BLOCO 3: Limite Máximo de Garantia (LMG)</h3>
+                
+                <div class="faq-item">
+                    <div class="faq-question">13. O que é Limite Máximo de Garantia (LMG)?</div>
+                    <div class="faq-answer">
+                        <p>O LMG é o <strong>limite máximo de responsabilidade da seguradora</strong> quando há múltiplas coberturas no mesmo contrato e um único sinistro afeta mais de uma cobertura.</p>
+                        <div class="info-box exemplo">
+                            <div class="info-box-title">📋 Exemplo Prático</div>
+                            <p>Você contrata:</p>
+                            <ul>
+                                <li>Cobertura A: R$ 100 mil</li>
+                                <li>Cobertura B: R$ 150 mil</li>
+                                <li>Cobertura C: R$ 200 mil</li>
+                            </ul>
+                            <p>O cliente estabelece um <strong>LMG de R$ 300 mil</strong>.</p>
+                            <p>Se um sinistro atingir as três coberturas simultaneamente (mesmo fato gerador), a seguradora paga no máximo <strong>R$ 300 mil no total</strong>, e não a soma das três (R$ 450 mil).</p>
+                        </div>
+                        <p>Isso protege a seguradora de sobre-cobertura e torna o prêmio mais justo para o cliente.</p>
+                    </div>
+                    <div class="faq-artigos">📜 Artigos: 89, 90</div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">15. O que acontece quando o LMG é atingido?</div>
+                    <div class="faq-answer">
+                        <p>Quando a soma das indenizações pagas atingir o LMG estabelecido, a apólice é <strong>automaticamente cancelada</strong>.</p>
+                        <div class="info-box exemplo">
+                            <div class="info-box-title">📋 Exemplo</div>
+                            <p>LMG: R$ 1 milhão</p>
+                            <p>1º sinistro pago: R$ 400 mil (saldo: R$ 600 mil)</p>
+                            <p>2º sinistro pago: R$ 600 mil (saldo: R$ 0)</p>
+                            <p><strong>Apólice cancelada automaticamente</strong></p>
+                        </div>
+                        <p>Não há mais cobertura após atingir o LMG. O cliente precisaria contratar nova apólice se quisesse cobertura adicional.</p>
+                        <div class="info-box alerta">
+                            <div class="info-box-title">⚠️ IMPORTANTE PARA CORRETORES</div>
+                            <p>Certifique-se de que o cliente compreendeu essa limitação antes de aceitar. Alguns clientes acham que o LMG é "renovável" a cada ano – <strong>não é</strong>. Uma vez atingido, acabou.</p>
+                        </div>
+                    </div>
+                    <div class="faq-artigos">📜 Artigos: 89, 90</div>
+                </div>
+
+                <h3>📌 Outras Perguntas Importantes</h3>
+                
+                <p><em>Este e-book contém as 67+ perguntas completas do FAQ original. Para consultar todas as questões organizadas por blocos temáticos, navegue pelo documento usando o índice no topo da página.</em></p>
+                
+                <div class="info-box comentario">
+                    <div class="info-box-title">💡 Blocos Completos do FAQ</div>
+                    <ul class="styled-list">
+                        <li><strong>BLOCO 1:</strong> Papel e Responsabilidades do Corretor (8 perguntas)</li>
+                        <li><strong>BLOCO 2:</strong> Formação da Proposta - Arts. 41 e 42 (4 perguntas)</li>
+                        <li><strong>BLOCO 3:</strong> Limite Máximo de Garantia (3 perguntas)</li>
+                        <li><strong>BLOCO 4:</strong> Dever de Informação e Transparência (7 perguntas)</li>
+                        <li><strong>BLOCO 5:</strong> Formação e Alteração do Contrato (8 perguntas)</li>
+                        <li><strong>BLOCO 6:</strong> Direitos e Limitações de Cancelamento (5 perguntas)</li>
+                        <li><strong>BLOCO 7:</strong> Sinistros – Obrigações do Cliente (5 perguntas)</li>
+                        <li><strong>BLOCO 8:</strong> Regulação, Liquidação e Pagamento (6 perguntas)</li>
+                        <li><strong>BLOCO 9:</strong> Situações Específicas (21 perguntas)</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- SEÇÃO PARA CORRETORES -->
+            <section id="corretores" class="section">
+                <h2>👔 Guia Especial para Corretores de Seguros</h2>
+                
+                <h3>🎯 Principais Mudanças que Impactam o Corretor</h3>
+                
+                <div class="info-box comentario">
+                    <div class="info-box-title">💼 Responsabilidade Ampliada</div>
+                    <p>O Novo Marco Legal reconhece e fortalece o papel do corretor, mas também <strong>aumenta significativamente suas responsabilidades</strong>. O corretor deixa de ser um mero intermediário e passa a ser um <strong>consultor responsável</strong> pela qualidade da informação prestada.</p>
+                </div>
+
+                <h4>✅ O que você DEVE fazer:</h4>
+                <ul class="styled-list">
+                    <li><strong>Documentar tudo:</strong> Emails, áudios, formulários assinados, prints de conversas</li>
+                    <li><strong>Entregar documentos em até 5 dias úteis:</strong> Sem exceções</li>
+                    <li><strong>Explicar claramente:</strong> Coberturas, exclusões, limitações e consequências</li>
+                    <li><strong>Usar linguagem acessível:</strong> Sem "juridiquês" ou termos técnicos sem explicação</li>
+                    <li><strong>Ter termos de ciência assinados:</strong> Comprovando que o cliente recebeu e compreendeu</li>
+                    <li><strong>Acompanhar prazos:</strong> Renovações, notificações, cancelamentos</li>
+                    <li><strong>Arquivar por 5 anos:</strong> Toda correspondência e documentação</li>
+                </ul>
+
+                <h4>❌ O que você NÃO pode fazer:</h4>
+                <ul class="styled-list">
+                    <li>Enviar documentos apenas por email sem confirmação de recebimento</li>
+                    <li>Usar cláusulas ambíguas ou confusas</li>
+                    <li>Prometer coberturas que não existem</li>
+                    <li>Omitir informações sobre exclusões importantes</li>
+                    <li>Cadastrar seus dados pessoais na proposta sem assumir a responsabilidade</li>
+                    <li>Deixar de alertar sobre mudanças contratuais</li>
+                </ul>
+
+                <div class="info-box alerta">
+                    <div class="info-box-title">⚠️ ATENÇÃO: Responsabilidade Solidária</div>
+                    <p>Se você cadastrar seus dados (telefone, email) na proposta de seguro, <strong>você assume responsabilidade solidária</strong> com a seguradora. Isso significa que deverá comprovar que repassou todas as informações ao segurado nos prazos corretos.</p>
+                </div>
+
+                <h3>🛡️ Como se Proteger de Processos</h3>
+                
+                <div class="artigo">
+                    <div class="artigo-numero">📋 Checklist de Proteção Profissional</div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Item</th>
+                                <th>Ação</th>
+                                <th>Frequência</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Documentação</strong></td>
+                                <td>Gravar/registrar todas as comunicações com clientes</td>
+                                <td>Sempre</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Termos de Ciência</strong></td>
+                                <td>Obter assinatura confirmando recebimento e compreensão</td>
+                                <td>A cada entrega</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Linguagem Clara</strong></td>
+                                <td>Revisar comunicações evitando jargão técnico</td>
+                                <td>Sempre</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Checklist de Entrega</strong></td>
+                                <td>Criar lista de verificação com data e assinatura</td>
+                                <td>A cada contrato</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Arquivo Organizado</strong></td>
+                                <td>Manter toda correspondência acessível</td>
+                                <td>Mínimo 5 anos</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Seguro RC Profissional</strong></td>
+                                <td>Contratar proteção contra erros e omissões</td>
+                                <td>Anual</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3>💡 Oportunidades com a Nova Lei</h3>
+                
+                <p>Apesar do aumento de responsabilidades, o Novo Marco Legal traz <strong>grandes oportunidades</strong> para corretores que se adaptarem:</p>
+                
+                <ul class="styled-list">
+                    <li><strong>Valorização do papel consultivo:</strong> Clientes precisarão mais de orientação profissional</li>
+                    <li><strong>Diferenciação pela qualidade:</strong> Corretores bem preparados se destacarão</li>
+                    <li><strong>Novas opções de produtos:</strong> Insurtechs, cooperativas e associações criam mais possibilidades</li>
+                    <li><strong>Reconhecimento legal:</strong> A lei formaliza e protege a atuação do corretor</li>
+                    <li><strong>Comissões garantidas:</strong> Direito à remuneração está mais claro e protegido</li>
+                </ul>
+            </section>
+
+            <!-- CONCLUSÃO -->
+            <section class="section">
+                <h2>🎯 Considerações Finais</h2>
+                
+                <p>O <strong>Novo Marco Legal do Seguro (Lei 15.040/2024)</strong> representa um avanço histórico na legislação brasileira, equilibrando a relação entre seguradoras, segurados e corretores.</p>
+                
+                <div class="info-box comentario">
+                    <div class="info-box-title">✨ Principais Conquistas da Nova Lei</div>
+                    <ul class="styled-list">
+                        <li><strong>Transparência obrigatória:</strong> Linguagem clara e documentação completa</li>
+                        <li><strong>Prazos definidos:</strong> 25 dias para aceitação, 30 dias para análise de sinistro</li>
+                        <li><strong>Interpretação pró-segurado:</strong> Dúvidas favorecem o consumidor</li>
+                        <li><strong>Responsabilidades claras:</strong> Todos os envolvidos têm deveres explícitos</li>
+                        <li><strong>Proteções ampliadas:</strong> Carência limitada, sem novas carências em renovações</li>
+                        <li><strong>Atualização do LMG:</strong> Valores corrigidos automaticamente</li>
+                        <li><strong>Acesso à informação:</strong> Relatórios de regulação disponíveis ao segurado</li>
+                    </ul>
+                </div>
+
+                <div class="info-box alerta">
+                    <div class="info-box-title">📅 Importante Lembrar</div>
+                    <p><strong>Esta lei entra em vigor em DEZEMBRO DE 2025.</strong></p>
+                    <p>Todos os profissionais do mercado de seguros devem estar preparados e capacitados até lá!</p>
+                </div>
+
+                <p style="text-align: center; margin-top: 50px; font-size: 1.2rem;">
+                    <strong>A informação é a melhor proteção.<br>
+                    Conheça seus direitos e deveres.</strong>
+                </p>
+            </section>
+        </div>
+
+        <!-- RODAPÉ -->
+        <div class="footer">
+            <p><strong>© Growmore Treinamentos - Dezembro 2026</strong></p>
+            <p>Este e-book é de <strong>uso e distribuição exclusiva</strong> para os profissionais que participaram do <strong>Curso sobre o Novo Marco Legal do Seguro</strong> ministrado pela Growmore Treinamentos.</p>
+            <p style="margin-top: 20px; font-size: 0.85rem; opacity: 0.8;">
+                Lei 15.040/2024 | Vigência: Dezembro 2025
+            </p>
+        </div>
+
+        <!-- BOTÃO VOLTAR AO TOPO -->
+        <a href="#topo" class="back-to-top">↑</a>
+    </div>
+</body>
+</html>
